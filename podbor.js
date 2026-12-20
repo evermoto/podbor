@@ -123,7 +123,7 @@ function shortName0(n, brand) {
     const tok = rest.match(/^\S+/)[0];
     if (skip) {
       const next = rest.slice(tok.length).match(/^\s*(\S+)/);
-      const isUnit = next && /^(мм|см|шт|ланок|зуб|зубів|т|л)[,.;)]?$/i.test(next[1]);
+      const isUnit = next && /^(мм|см|шт|ланок|зуб|зубів|т|л)[,.;)]*$/i.test(next[1]);
       if (!CYR.test(tok) && !(isUnit && /\d/.test(tok))) { k += tok.length; continue; }
       skip = false;
     }
@@ -147,11 +147,18 @@ function posFor(n, model) {
   let pos = null; for (const p of all) if (p.index < mm.index) pos = p[0];
   return pos;
 }
+// sprockets: type word first ("Зірка задня", "Звезда передняя")
+function typeFirst(n) {
+  return !n ? n : n.replace(/^(Задня|Передня) зірка/, (m, p) => 'Зірка ' + p.toLowerCase()).replace(/^(Задняя|Передняя) звезда/, (m, p) => 'Звезда ' + p.toLowerCase());
+}
+// badge only when the name has several positions and the one for this vehicle has to be picked
+function badgeFor(n, model) { return [...(n || '').matchAll(POS_RE)].length > 1 ? posFor(n, model) : null; }
 function shortName(n, brand, model) {
+  n = typeFirst(n);
   const s = shortName0(n, brand);
   if (s === n) return n;
   const all = [...n.matchAll(POS_RE)];
-  if (!all.length) return s;
+  if (all.length < 2) return s;             // one position: it stays in the name, no badge
   if (!posFor(n, model)) return n;          // can't tell which position fits this vehicle: show the full name
   const at = s.length - (n.length - n.toLowerCase().lastIndexOf(brand.toLowerCase()));
   const head = s.slice(0, at).replace(POS_RE, '').replace(/\s*,\s*(?=,|$)/g, '').replace(/[,\s]+$/, '').replace(/\s{2,}/g, ' ').trim();
@@ -181,9 +188,9 @@ function render() {
   const tools = `<div class="tools"><input id="q" type="search" placeholder="${t.search}" value="${esc(q)}"><select id="so"><option value="av" ${sort === 'av' ? 'selected' : ''}>${t.sAv}</option><option value="up" ${sort === 'up' ? 'selected' : ''}>${t.sUp}</option><option value="dn" ${sort === 'dn' ? 'selected' : ''}>${t.sDn}</option></select></div>`;
   const rowsHtml = list.slice(0, shown).map(i => {
     const p = i.p, r = rank(p[3]);
-    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(lang === 'ua' ? p[0] : p[1])}">${esc(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m]))}</a>
+    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(typeFirst(lang === 'ua' ? p[0] : p[1]))}">${esc(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m]))}</a>
       <div class="buy"><span class="pr">${p[2] ? p[2].toLocaleString('uk-UA') + ' ₴' : (lang === 'ua' ? 'Ціну уточнюйте' : 'Цену уточняйте')}</span><a href="${esc(url(p[4]))}" data-hid="${p[9] || ''}">${t.buy}</a></div>
-      <div class="meta">${(pz => pz ? `<span class="pos">${esc(posLabel(pz))}</span>` : '')(posFor(lang === 'ua' ? p[0] : p[1], models()[st.m]))}<span class="av ${r < 2 ? 'ok' : 'w'}">${esc(p[3])}</span>${i.p[8] ? `<span>${t.code} ${esc(i.p[8])}</span>` : ''}</div></div>`;
+      <div class="meta">${(pz => pz ? `<span class="pos">${esc(posLabel(pz))}</span>` : '')(badgeFor(lang === 'ua' ? p[0] : p[1], models()[st.m]))}<span class="av ${r < 2 ? 'ok' : 'w'}">${esc(p[3])}</span>${i.p[8] ? `<span>${t.code} ${esc(i.p[8])}</span>` : ''}</div></div>`;
   }).join('');
   $('body').innerHTML = ban + `<div class="lay${side ? '' : ' one'}">${side}<div>` + tools + `<div class="list" id="list">${rowsHtml}</div>` + (list.length > shown ? `<button class="more" id="more">${t.more} (${list.length - shown})</button>` : '') + '</div></div>';
 }
