@@ -170,8 +170,16 @@ function posFor(n, model) {
   let pos = null; for (const p of all) if (p.index < mm.index) pos = p[0];
   return pos;
 }
+// JT …RB — передня зірка з гумовим демпфером
+function rbName(n, brand) {
+  if (!/\bJT[A-Z]*\d[\w.]*RB\b/i.test(n) || /гумк|резинк|демпф/i.test(n)) return n;
+  const w = lang === 'ua' ? 'з гумкою' : 'с резинкой';
+  const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jt') : -1;
+  return i > 0 ? n.slice(0, i).trimEnd() + ' ' + w + ' ' + n.slice(i) : n;
+}
 // JT JTA… — алюмінієва зірка
 function aluName(n, brand) {
+  n = rbName(n, brand);
   if (!/\bJTA\d/i.test(n) || /алюмін|алюмин/i.test(n)) return n;
   const w = lang === 'ua' ? 'алюмінієва' : 'алюминиевая';
   const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jta') : -1;
