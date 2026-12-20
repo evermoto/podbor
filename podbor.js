@@ -132,7 +132,12 @@ function shortName0(n, brand) {
   while (i >= 0) { const pre = i ? low[i - 1] : ' ', post = low[i + b.length] || ' ';
     if (!/[a-z0-9]/.test(pre) && !/[a-z0-9]/.test(post)) at = i; i = low.indexOf(b, i + 1); }
   if (at <= 0) return n;
-  const head = n.slice(0, at), tail = n.slice(at).trim();
+  const head = n.slice(0, at);
+  let tail = n.slice(at).trim();
+  // brand + code written before the vehicles («… Ferodo FCD0135/1, Honda CBF 600 …»): drop the vehicle list after the code
+  const tv = tail.match(/,\s*/g) ? [...tail.matchAll(/,\s*/g)].find(m => MAKE_RE.test(tail.slice(m.index + m[0].length))) : null;
+  if (tv) { const after = tail.slice(tv.index + tv[0].length); const keep = (after.match(/(?:^|[\s,])([а-яіїєґё][а-яіїєґё/-]*(?:\s+[а-яіїєґё/-]+)*)\s*$/i) || [])[1]; tail = tail.slice(0, tv.index).trim() + (keep ? ' ' + keep : ''); if (!head.trim()) return tail === n ? n : tail; }
+  const tailCut = !!tv;
   const out = []; let skip = false, k = 0, removed = false;
   while (k < head.length) {
     const rest = head.slice(k);
@@ -151,7 +156,7 @@ function shortName0(n, brand) {
     }
     out.push(tok); k += tok.length;
   }
-  if (!removed) return n;
+  if (!removed && !tailCut) return n;
   let s = out.join('').replace(/\s*[,;]\s*(?=[,;]|$)/g, '').replace(/\(\s*\)/g, '').replace(/\s+,/g, ',').replace(/[,;\s]+$/, '').replace(/\s{2,}/g, ' ').trim();
   while ((s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length) s = s.slice(0, s.lastIndexOf('(')).replace(/[,;\s]+$/, '');
   if (!s) return n;
