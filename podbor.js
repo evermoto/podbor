@@ -170,8 +170,16 @@ function posFor(n, model) {
   let pos = null; for (const p of all) if (p.index < mm.index) pos = p[0];
   return pos;
 }
+// JT …SC — самоочисна зірка (Self-Cleaning)
+function scName(n, brand) {
+  if (!/\bJT[A-Z]*\d[\w.]*SC\b/i.test(n) || /самоочи/i.test(n)) return n;
+  const w = lang === 'ua' ? 'самоочисна' : 'самоочищающаяся';
+  const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jt') : -1;
+  return i > 0 ? n.slice(0, i).trimEnd() + ' ' + w + ' ' + n.slice(i) : n;
+}
 // JT …RB — передня зірка з гумовим демпфером
 function rbName(n, brand) {
+  n = scName(n, brand);
   if (!/\bJT[A-Z]*\d[\w.]*RB\b/i.test(n) || /гумк|резинк|демпф/i.test(n)) return n;
   const w = lang === 'ua' ? 'з гумкою' : 'с резинкой';
   const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jt') : -1;
