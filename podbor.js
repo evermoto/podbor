@@ -1,0 +1,180 @@
+/* EVERMOTO підбір запчастин — віджет */
+(function () {
+const root = document.getElementById('evermoto-podbor'); if (!root) return;
+const me = document.currentScript || [...document.scripts].find(s => /podbor\.js/.test(s.src));
+const BASE = (me && me.src) ? me.src.replace(/[^/]*$/, '') : '';
+const VER = '202612201324';
+const st0 = document.createElement('style');
+st0.textContent = "@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(__BASE__fonts/rubik-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:'Rubik';font-style:normal;font-weight:400;font-display:swap;src:url(__BASE__fonts/rubik-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B4,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(__BASE__fonts/rubik-cyrillic-500-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:'Rubik';font-style:normal;font-weight:500;font-display:swap;src:url(__BASE__fonts/rubik-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B4,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(__BASE__fonts/rubik-cyrillic-700-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:'Rubik';font-style:normal;font-weight:700;font-display:swap;src:url(__BASE__fonts/rubik-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B4,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n@font-face{font-family:'Rubik';font-style:italic;font-weight:300;font-display:swap;src:url(__BASE__fonts/rubik-cyrillic-300-italic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:'Rubik';font-style:italic;font-weight:300;font-display:swap;src:url(__BASE__fonts/rubik-latin-300-italic.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B4,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n@font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(__BASE__fonts/russo-one-cyrillic-400-normal.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}\n@font-face{font-family:'Russo One';font-style:normal;font-weight:400;font-display:swap;src:url(__BASE__fonts/russo-one-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+20B4,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}\n".split('__BASE__').join(BASE) + "#evermoto-podbor{color-scheme:light;display:block;text-align:left;--bg:#f2f2f2;--grey:#e5e5e5;--card:#fff;--ink:#000;--mut:#474747;--line:#d9d9d9;--red:#ab0000;--red2:#840303;--logo:#c80000;--tint:#fbeaea;--ok:#1d7a3a;--wait:#8a5a00}#evermoto-podbor,#evermoto-podbor *{box-sizing:border-box;min-width:0}#evermoto-podbor{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}#evermoto-podbor h1,#evermoto-podbor h2,#evermoto-podbor h3{font-family:\"Russo One\",Rubik,sans-serif;font-weight:400;line-height:1.1;margin:0;text-transform:uppercase}#evermoto-podbor button,#evermoto-podbor select,#evermoto-podbor input{font:inherit;font-size:16px}#evermoto-podbor a{color:inherit}#evermoto-podbor .wrap{max-width:1240px;margin:0 auto;padding:0 16px}#evermoto-podbor :focus-visible{outline:3px solid var(--red);outline-offset:2px}@media (prefers-reduced-motion:reduce){#evermoto-podbor,#evermoto-podbor *,#evermoto-podbor *::before,#evermoto-podbor *::after{animation:none!important;transition:none!important}}#evermoto-podbor .bar{display:flex;align-items:center;gap:12px;height:64px;border-bottom:1px solid var(--line)}#evermoto-podbor .logo{height:24px;width:auto;display:block}#evermoto-podbor .bar .sp{flex:1}#evermoto-podbor .lang{display:flex}#evermoto-podbor .lang button{background:#fff;border:1px solid var(--line);color:var(--mut);padding:0 12px;min-height:36px;cursor:pointer;font-weight:500}#evermoto-podbor .lang button+button{border-left:0}#evermoto-podbor .lang button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}#evermoto-podbor .hero{background:#fff;padding-bottom:28px;border-bottom:1px solid var(--line)}#evermoto-podbor .band{position:relative;display:inline-block;margin-top:24px;padding:10px 64px 10px 0;max-width:100%}#evermoto-podbor .band::before{content:\"\";position:absolute;inset:0 0 0 -100vw;background:var(--logo);clip-path:polygon(0 0,calc(100% - 52px) 0,calc(100% - 18px) 100%,0 100%);z-index:0}#evermoto-podbor .band::after{content:\"\";position:absolute;top:0;bottom:0;right:0;width:30px;background:var(--logo);clip-path:polygon(0 0,40% 0,100% 100%,60% 100%)}#evermoto-podbor .band h1{position:relative;color:#fff;font-size:clamp(22px,3.6vw,36px)}#evermoto-podbor .hero p{color:var(--mut);margin:14px 0 4px;max-width:60ch;font-style:italic;font-weight:300;font-size:18px}#evermoto-podbor .st{display:flex;align-items:center;gap:10px;margin:22px 0 10px;font:15px \"Russo One\",sans-serif;text-transform:uppercase}#evermoto-podbor .st b{display:inline-grid;place-items:center;width:28px;height:24px;background:var(--red);color:#fff;font:14px \"Russo One\",sans-serif;clip-path:polygon(18% 0,100% 0,82% 100%,0 100%)}#evermoto-podbor .types{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}#evermoto-podbor .types button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 8px;min-height:96px;background:#fff;border:2px solid var(--line);color:var(--ink);cursor:pointer;border-radius:6px;font-weight:500}#evermoto-podbor .types button:hover{border-color:#bbb}#evermoto-podbor .types button svg{width:56px;height:36px}#evermoto-podbor .types button[aria-pressed=true]{border-color:var(--red);background:var(--tint);color:var(--red)}@media(max-width:600px){#evermoto-podbor .types{grid-template-columns:repeat(3,1fr)}#evermoto-podbor .types button{min-height:80px;font-size:14px}#evermoto-podbor .types button svg{width:42px;height:28px}#evermoto-podbor .hero p{display:none}}#evermoto-podbor .sel{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px}#evermoto-podbor .sel label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}#evermoto-podbor .sel select{width:100%;height:50px;padding:0 12px;border-radius:6px;border:1px solid #bdbdbd;background:#fff;color:var(--ink)}#evermoto-podbor .sel select:disabled{background:#fff;color:#9a9a9a;border-color:#d9d9d9;opacity:1}#evermoto-podbor .qs{position:relative;margin-top:20px;max-width:720px}#evermoto-podbor .qs input{width:100%;height:54px;border-radius:6px;border:2px solid var(--ink);background:#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23474747' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E\") 14px center/22px no-repeat;color:var(--ink);padding:0 16px 0 46px;font-size:17px}#evermoto-podbor .qs input:focus{border-color:var(--red);outline:none}#evermoto-podbor .sug{position:absolute;z-index:5;left:0;right:0;top:58px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.15)}#evermoto-podbor .sug button{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid #eee;background:#fff;color:var(--ink);padding:12px 16px;min-height:46px;cursor:pointer;font-size:15px}#evermoto-podbor .sug button:hover,#evermoto-podbor .sug button:focus{background:var(--tint)}#evermoto-podbor .sug small{color:var(--mut)}#evermoto-podbor .rec{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}#evermoto-podbor .rec span{font-size:14px;color:var(--mut)}#evermoto-podbor .rec button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:36px;cursor:pointer;font-size:14px}#evermoto-podbor .rc{display:inline-flex;align-items:stretch}#evermoto-podbor .rc button[data-r]{border-radius:999px 0 0 999px;border-right:0;padding-right:8px}#evermoto-podbor .rec .rx{border-radius:0 999px 999px 0;padding:0 12px 0 6px;color:var(--mut);font-size:12px}#evermoto-podbor .rec button:hover{border-color:var(--red);color:var(--red)}#evermoto-podbor .yrs{display:grid;gap:10px}#evermoto-podbor .dec{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:start;padding-top:10px;border-top:1px solid var(--line)}#evermoto-podbor .dl{font:15px \"Russo One\",sans-serif;color:var(--mut);padding-top:12px}#evermoto-podbor .db{display:flex;flex-wrap:wrap;gap:8px}#evermoto-podbor .yrs button{min-height:46px;padding:0 16px;border-radius:6px;border:1px solid #bdbdbd;background:#fff;color:var(--ink);cursor:pointer;font-weight:500;font-size:15px}#evermoto-podbor .yrs button:hover{border-color:var(--red)}#evermoto-podbor .yrs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}#evermoto-podbor .res{padding-top:28px;padding-bottom:48px}#evermoto-podbor .rhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;margin-bottom:14px}#evermoto-podbor .rhead h2{font-size:clamp(22px,3.2vw,32px)}#evermoto-podbor .rhead .n{color:var(--mut)}#evermoto-podbor .ban{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:#fff;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:6px;padding:10px 14px;margin-bottom:16px}#evermoto-podbor .ban .bt{display:contents}#evermoto-podbor .ban .bt b{font:18px \"Russo One\",sans-serif;text-transform:uppercase}#evermoto-podbor .ban .x{margin-left:auto;background:#fff;border:1px solid var(--line);color:var(--mut);border-radius:6px;min-height:38px;padding:0 14px;cursor:pointer}#evermoto-podbor .ban .x:hover{border-color:var(--red);color:var(--red)}#evermoto-podbor .lay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}#evermoto-podbor .side{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px;position:sticky;top:12px;max-height:92vh;overflow:auto}#evermoto-podbor .side h3{font-size:15px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--red)}#evermoto-podbor .cl button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:none;color:var(--ink);font-size:15px;padding:7px 8px;margin:0 -8px;width:calc(100% + 16px);border-radius:4px;cursor:pointer;min-height:36px;line-height:1.3}@media(hover:hover){#evermoto-podbor .cl button:hover{background:var(--bg)}}#evermoto-podbor .lay.one{grid-template-columns:1fr}#evermoto-podbor .cl button[aria-pressed=true]{background:var(--tint);color:var(--red);font-weight:500;box-shadow:inset 3px 0 var(--red)}#evermoto-podbor .cl i{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px}@media(max-width:1000px){#evermoto-podbor .lay{grid-template-columns:190px minmax(0,1fr);gap:12px}#evermoto-podbor .side{padding:10px}#evermoto-podbor .cl button{font-size:14px}#evermoto-podbor .it{grid-template-columns:60px minmax(0,1fr)}#evermoto-podbor .ph{width:60px;height:60px}#evermoto-podbor .buy{grid-row:auto;grid-column:1/3;justify-content:space-between}}@media(max-width:560px){#evermoto-podbor .lay{grid-template-columns:1fr}#evermoto-podbor .side{position:static;max-height:none;padding:12px}#evermoto-podbor .cl{display:flex;flex-wrap:wrap;gap:6px}#evermoto-podbor .cl button{width:auto;margin:0;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;gap:6px}#evermoto-podbor .cl button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:none;border-color:var(--red)}#evermoto-podbor .cl button[aria-pressed=true] i{color:#fff}}#evermoto-podbor .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}#evermoto-podbor .tools input,#evermoto-podbor .tools select{height:46px;border:1px solid #bdbdbd;background:#fff;color:var(--ink);border-radius:6px;padding:0 12px}#evermoto-podbor .tools input{flex:1 1 240px}#evermoto-podbor .list{display:grid;gap:8px}#evermoto-podbor .it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:6px 16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px;transition:border-color .15s}#evermoto-podbor .it:hover{border-color:#bdbdbd}#evermoto-podbor .it a.nm{font-weight:500;text-decoration:none;overflow-wrap:break-word}#evermoto-podbor .it a.nm:hover{color:var(--red)}#evermoto-podbor .meta{font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}#evermoto-podbor .av{font-weight:500}#evermoto-podbor .av.ok{color:var(--ok)}#evermoto-podbor .av.w{color:var(--wait)}#evermoto-podbor .ph{grid-row:1/3;width:72px;height:72px;border-radius:4px;background:var(--bg) url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='1.5'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Ccircle cx='9' cy='10' r='2'/%3E%3Cpath d='M21 16l-5-5-8 8'/%3E%3C/svg%3E\") center/28px no-repeat;overflow:hidden}#evermoto-podbor .ph img{width:100%;height:100%;object-fit:contain;background:#fff;display:block}#evermoto-podbor .buy{display:flex;align-items:center;gap:14px;grid-row:1/3;grid-column:3}#evermoto-podbor .pr{font:20px \"Russo One\",sans-serif;white-space:nowrap}#evermoto-podbor .buy a{background:var(--red);color:#fff;text-decoration:none;border-radius:6px;padding:0 20px;height:46px;display:flex;align-items:center;font-weight:500;text-transform:uppercase;letter-spacing:.03em;font-size:14px}#evermoto-podbor .buy a:hover{background:var(--red2)}@media(max-width:600px){#evermoto-podbor .it{grid-template-columns:60px minmax(0,1fr)}#evermoto-podbor .ph{width:60px;height:60px}#evermoto-podbor .buy{grid-row:auto;grid-column:1/3;justify-content:space-between}}#evermoto-podbor .more{margin:16px auto 0;display:block;height:48px;padding:0 28px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:6px;cursor:pointer;font-weight:500;text-transform:uppercase;font-size:14px}#evermoto-podbor .more:hover{background:var(--ink);color:#fff}#evermoto-podbor .empty{background:#fff;border:1px dashed #bdbdbd;border-radius:6px;padding:28px;color:var(--mut)}#evermoto-podbor .note{font-size:13px;color:var(--mut);margin-top:24px}#evermoto-podbor h1,#evermoto-podbor h2,#evermoto-podbor h3{letter-spacing:0}#evermoto-podbor select,#evermoto-podbor input{box-shadow:none}#evermoto-podbor button{text-transform:none;letter-spacing:0;line-height:1.3}#evermoto-podbor .hero{border:0}#evermoto-podbor .band::before{inset:0 0 0 -16px}";
+document.head.appendChild(st0);
+root.innerHTML = "<div class=\"hero\"><div class=\"wrap\"><div class=\"band\"><h1 id=\"ep-tTitle\">Підбір запчастин за технікою</h1></div><p id=\"ep-tSub\">Оберіть тип, марку, модель і рік — покажемо все, що підходить і є на сайті.</p><div class=\"qs\"><input id=\"ep-qs\" type=\"search\" autocomplete=\"off\" placeholder=\"Швидкий пошук: cbf 1000, yz250f, mt-07\"><div class=\"sug\" id=\"ep-sug\" hidden></div></div><div class=\"rec\" id=\"ep-rec\"></div><div class=\"st\"><b>1</b><span id=\"ep-s1\">Тип техніки</span></div><div class=\"types\" id=\"ep-types\"></div><div class=\"st\"><b>2</b><span id=\"ep-s2\">Марка, модель і рік</span></div><div class=\"sel\" style=\"margin-top:0\"><div><label for=\"ep-sB\" id=\"ep-lbB\">Марка</label><select id=\"ep-sB\" disabled></select></div><div><label for=\"ep-sM\" id=\"ep-lbM\">Модель</label><select id=\"ep-sM\" disabled></select></div><div><label for=\"ep-sY\" id=\"ep-lbY\">Рік</label><select id=\"ep-sY\" disabled></select></div></div></div></div><div class=\"wrap res\" id=\"ep-res\" hidden><div class=\"rhead\"><h2 id=\"ep-rT\">Оберіть техніку</h2><span class=\"n\" id=\"ep-rN\"></span></div><div id=\"ep-body\"><div class=\"empty\" id=\"ep-emp\">Почніть з типу техніки вгорі.</div></div></div>";
+
+const $ = id => document.getElementById('ep-' + id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES = [
+  ['moto', 'Мотоцикл', 'Мотоцикл', '<circle cx="12" cy="28" r="9"/><circle cx="52" cy="28" r="9"/><path d="M12 28l12-14h12l8 14M30 14l-4-6h-6M36 14l6-4h6"/>'],
+  ['scooter', 'Скутер', 'Скутер', '<circle cx="12" cy="30" r="7"/><circle cx="50" cy="30" r="7"/><path d="M12 30h30l6-18h6M42 30l-6-14H20"/>'],
+  ['atv', 'Квадроцикл', 'Квадроцикл', '<rect x="4" y="24" width="14" height="12" rx="4"/><rect x="46" y="24" width="14" height="12" rx="4"/><path d="M14 22h36l-6-10H22zM32 12V6h8"/>'],
+  ['snow', 'Снігохід', 'Снегоход', '<path d="M4 34h48l8-6M14 28l10-14h14l10 14zM30 14l4-8"/>'],
+  ['water', 'Водна техніка', 'Водная техника', '<path d="M4 30c6 4 12 4 18 0s12-4 18 0 12 4 18 0M10 26l8-12h24l10 12z"/>'],
+];
+const T = {
+  ua: {title:'Підбір запчастин за технікою', sub:'Оберіть тип, марку, модель і рік — покажемо все, що підходить і є на сайті.', b:'Марка', m:'Модель', y:'Рік', mPh:'Почніть вводити модель', chooseB:'Оберіть марку', chooseM:'Оберіть модель', next:{b:'Тепер оберіть марку.',m:'Тепер оберіть модель.',y:'Тепер оберіть рік.'}, chooseY:'Оберіть рік', pick:'Оберіть техніку', start:'Почніть з типу техніки вгорі.', loading:'Завантажую…', found:n=>`знайдено ${n} товарів`, all:'Усі', search:'Пошук у списку', sAv:'Спочатку в наявності', sUp:'Спочатку дешевші', sDn:'Спочатку дорожчі', buy:'Купити', more:'Показати ще', src:'з назви', none:'Для цієї техніки поки немає товарів.', code:'Артикул'},
+  ru: {title:'Подбор запчастей по технике', sub:'Выберите тип, марку, модель и год — покажем всё, что подходит и есть на сайте.', b:'Марка', m:'Модель', y:'Год', mPh:'Начните вводить модель', chooseB:'Выберите марку', chooseM:'Выберите модель', next:{b:'Теперь выберите марку.',m:'Теперь выберите модель.',y:'Теперь выберите год.'}, chooseY:'Выберите год', pick:'Выберите технику', start:'Начните с типа техники вверху.', loading:'Загружаю…', found:n=>`найдено ${n} товаров`, all:'Все', search:'Поиск в списке', sAv:'Сначала в наличии', sUp:'Сначала дешевле', sDn:'Сначала дороже', buy:'Купить', more:'Показать ещё', src:'из названия', none:'Для этой техники пока нет товаров.', code:'Артикул'}
+};
+let brandsSel = new Set(), recent = [];
+let lang = (location.pathname.startsWith('/ru/') || /^ru/.test(document.documentElement.lang)) ? 'ru' : 'ua', idx = null, st = {t:null, b:null, m:null, y:null}, brandData = {}, shards = {}, items = [], cat = '', q = '', sort = 'av', shown = 40;
+const tr = () => T[lang];
+
+async function getJSON(p) { const r = await fetch(BASE + p + '?v=' + VER); if (!r.ok) throw new Error(p); return r.json(); }
+
+function drawTypes() {
+  $('types').innerHTML = TYPES.filter(t => idx[t[0]]).map(t =>
+    `<button data-t="${t[0]}" aria-pressed="${st.t === t[0]}"><svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">${t[3]}</svg>${lang === 'ua' ? t[1] : t[2]}</button>`).join('');
+}
+function drawBrands() {
+  const list = st.t ? idx[st.t] : [];
+  $('sB').disabled = !st.t;
+  $('sB').innerHTML = `<option value="">${tr().chooseB}</option>` + list.map((b, i) => `<option value="${i}" ${st.b === i ? 'selected' : ''}>${esc(b[0])}</option>`).join('');
+}
+function models() { return st.b == null ? [] : idx[st.t][st.b][2]; }
+function drawModels() {
+  $('sM').disabled = st.b == null;
+  $('sM').innerHTML = `<option value="">${tr().chooseM}</option>` + models().map((m, i) => `<option value="${i}" ${st.m === i ? 'selected' : ''}>${esc(m)}</option>`).join('');
+}
+function gen() { return st.m != null && brandData[st.b] ? brandData[st.b][st.t][models()[st.m]] : null; }
+function bucketLabel(g) { return g[0] === g[1] ? String(g[0]) : g[0] + '–' + g[1]; }
+function drawYears() {
+  const g = gen(), bs = g ? g.y.slice().sort((a, b) => a - b).map(y => [y, y]) : [];
+  $('sY').disabled = !bs.length;
+  $('lbY').textContent = tr().y;
+  $('sY').innerHTML = `<option value="">${tr().chooseY}</option>` + bs.map(b => `<option value="${b[0]}" ${st.y === b[0] ? 'selected' : ''}>${b[0]}</option>`).join('');
+}
+function setHash() {
+  const h = [st.t && 't-' + st.t, st.b != null && 'b-' + st.b, st.m != null && 'm-' + st.m, st.y && 'y-' + st.y].filter(Boolean).join('-');
+  history.replaceState(null, '', location.pathname + location.search + (h ? '#' + h : ''));
+}
+function readHash() {
+  const h = location.hash.slice(1), g = k => (h.match(new RegExp(k + '-([a-z0-9]+)')) || [])[1];
+  return {t: g('t') || null, b: g('b') != null ? +g('b') : null, m: g('m') != null ? +g('m') : null, y: g('y') ? +g('y') : null};
+}
+async function loadBrand() {
+  if (st.b == null || brandData[st.b]) return;
+  brandData[st.b] = await getJSON('data/' + idx[st.t][st.b][1]);
+}
+const rank = a => /В наявн|В налич/.test(a) ? 0 : /Готово/.test(a) ? 1 : /7/.test(a) ? 2 : /10/.test(a) ? 3 : 4;
+async function loadItems() {
+  items = [];
+  if (st.y == null) return;
+  const rows = brandData[st.b][st.t][models()[st.m]].r.filter(r => r[1] <= st.y && st.y <= r[2]);
+  const best = new Map();
+  rows.forEach(r => best.set(r[0], Math.min(best.get(r[0]) ?? 1, r[3])));
+  const need = [...new Set([...best.keys()].map(c => c % 32))].filter(s => !shards[s]);
+  await Promise.all(need.map(async s => shards[s] = await getJSON('data/p/' + s + '.json')));
+  best.forEach((src, c) => { const p = shards[c % 32][c]; if (p && p[2] > 0) items.push({c, src, p}); });
+}
+const nz = s => s.toLowerCase().replace(/[^a-z0-9а-яіїє]/g, '');
+let allModels = [];
+function buildAll() {
+  allModels = [];
+  Object.entries(idx).forEach(([t, bs]) => bs.forEach((b, bi) => b[2].forEach((m, mi) => allModels.push({t, bi, mi, label: b[0] + ' ' + m, k: nz(b[0] + m), k2: nz(m)}))));
+}
+function showSug() {
+  const q = nz($('qs').value);
+  if (q.length < 2) { $('sug').hidden = true; return; }
+  const hits = allModels.filter(m => m.k2.includes(q) || m.k.includes(q)).slice(0, 12);
+  const tn = t => (TYPES.find(x => x[0] === t) || [, t, t])[lang === 'ua' ? 1 : 2];
+  $('sug').innerHTML = hits.length ? hits.map((m, i) => `<button data-i="${allModels.indexOf(m)}">${esc(m.label)}<small>${esc(tn(m.t))}</small></button>`).join('') : `<button disabled>${lang === 'ua' ? 'Нічого не знайдено' : 'Ничего не найдено'}</button>`;
+  $('sug').hidden = false;
+}
+function loadRecent() { try { recent = JSON.parse(localStorage.getItem('podbor_recent') || '[]'); } catch (e) { recent = []; } }
+function saveRecent() {
+  if (st.y == null) return;
+  const item = {t: st.t, b: idx[st.t][st.b][0], m: models()[st.m], y: st.y, label: $('rT').textContent};
+  recent = [item, ...recent.filter(r => r.label !== item.label)].slice(0, 5);
+  try { localStorage.setItem('podbor_recent', JSON.stringify(recent)); } catch (e) {}
+}
+function drawRecent() {
+  $('rec').innerHTML = recent.length ? `<span>${lang === 'ua' ? 'Нещодавно:' : 'Недавно:'}</span>` + recent.map((r, i) => `<span class="rc"><button data-r="${i}">${esc(r.label)}</button><button class="rx" data-rx="${i}" aria-label="${lang === 'ua' ? 'Видалити' : 'Удалить'}">✕</button></span>`).join('') : '';
+}
+function code(c) { return '00-' + String(c).padStart(8, '0'); }
+function url(u) { return lang === 'ru' ? u.replace('evermoto.com.ua/', 'evermoto.com.ua/ru/') : u; }
+function render() {
+  const t = tr();
+  $('tTitle').textContent = t.title; $('qs').placeholder = lang === 'ua' ? 'Швидкий пошук: cbf 1000, yz250f, mt-07' : 'Быстрый поиск: cbf 1000, yz250f, mt-07'; $('tSub').textContent = t.sub;
+  $('lbB').textContent = t.b; $('lbM').textContent = t.m; $('s1').textContent = lang === 'ua' ? 'Тип техніки' : 'Тип техники'; $('s2').textContent = lang === 'ua' ? 'Марка, модель і рік' : 'Марка, модель и год';
+  $('res').hidden = st.y == null;
+  if (st.y == null) { $('body').innerHTML = ''; return; }
+  const bk = [st.y, st.y];
+  $('rT').textContent = `${idx[st.t][st.b][0]} ${models()[st.m].replace(/ \(.*\)$/, '')} ${bucketLabel(bk)}`;
+  const cats = {}; items.forEach(i => cats[i.p[6]] = (cats[i.p[6]] || 0) + 1);
+  const ql = q.toLowerCase();
+  let list = items.filter(i => (!cat || i.p[6] === cat) && (!brandsSel.size || brandsSel.has(i.p[5])) && (!ql || (i.p[0] + ' ' + i.p[1] + ' ' + (i.p[8] || '')).toLowerCase().includes(ql)));
+  list.sort(sort === 'up' ? (a, b) => a.p[2] - b.p[2] : sort === 'dn' ? (a, b) => b.p[2] - a.p[2] : (a, b) => rank(a.p[3]) - rank(b.p[3]) || a.src - b.src || a.p[2] - b.p[2]);
+  $('rN').textContent = t.found(list.length); saveRecent(); drawRecent();
+  if (!items.length) { $('body').innerHTML = `<div class="empty">${t.none}</div>`; return; }
+  const cats2 = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const ban = `<div class="ban"><div class="bt">${lang === 'ua' ? 'Ви шукаєте для:' : 'Вы ищете для:'} <b>${esc($('rT').textContent)}</b><button class="x" id="reset">✕ ${lang === 'ua' ? 'Скинути' : 'Сбросить'}</button></div></div>`;
+  const side = cats2.length < 2 ? '' : `<aside class="side"><h3>${lang === 'ua' ? 'Категорія' : 'Категория'}</h3><div class="cl">` +
+    `<button data-c="" aria-pressed="${!cat}">${t.all}<i>${items.length}</i></button>` +
+    cats2.map(([c, n]) => `<button data-c="${esc(c)}" aria-pressed="${cat === c}">${esc(c)}<i>${n}</i></button>`).join('') + '</div></aside>';
+  const tools = `<div class="tools"><input id="q" type="search" placeholder="${t.search}" value="${esc(q)}"><select id="so"><option value="av" ${sort === 'av' ? 'selected' : ''}>${t.sAv}</option><option value="up" ${sort === 'up' ? 'selected' : ''}>${t.sUp}</option><option value="dn" ${sort === 'dn' ? 'selected' : ''}>${t.sDn}</option></select></div>`;
+  const rowsHtml = list.slice(0, shown).map(i => {
+    const p = i.p, r = rank(p[3]);
+    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="72" height="72" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}" >${esc(lang === 'ua' ? p[0] : p[1])}</a>
+      <div class="buy"><span class="pr">${p[2] ? p[2].toLocaleString('uk-UA') + ' ₴' : (lang === 'ua' ? 'Ціну уточнюйте' : 'Цену уточняйте')}</span><a href="${esc(url(p[4]))}" data-hid="${p[9] || ''}">${t.buy}</a></div>
+      <div class="meta"><span class="av ${r < 2 ? 'ok' : 'w'}">${esc(p[3])}</span>${i.p[8] ? `<span>${t.code} ${esc(i.p[8])}</span>` : ''}</div></div>`;
+  }).join('');
+  $('body').innerHTML = ban + `<div class="lay${side ? '' : ' one'}">${side}<div>` + tools + `<div class="list" id="list">${rowsHtml}</div>` + (list.length > shown ? `<button class="more" id="more">${t.more} (${list.length - shown})</button>` : '') + '</div></div>';
+}
+async function go() {
+  setHash(); drawTypes(); drawBrands(); drawModels();
+  try {
+    if (st.b != null) { $('rT').textContent = tr().loading; await loadBrand(); }
+    if (st.m != null && st.y == null) { const ys = gen().y; if (ys.length === 1) st.y = ys[0]; }
+    drawYears(); setHash();
+    if (st.y != null) { $('rT').textContent = tr().loading; await loadItems(); }
+  } catch (e) { $('body').innerHTML = `<div class="empty">Помилка завантаження: ${esc(e.message)}</div>`; return; }
+  render();
+}
+$('types').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st = {t: b.dataset.t, b: null, m: null, y: null}; cat = ''; q = ''; go(); });
+$('sB').addEventListener('change', e => { st.b = e.target.value === '' ? null : +e.target.value; st.m = st.y = null; cat = ''; go(); });
+$('sM').addEventListener('change', e => { st.m = e.target.value === '' ? null : +e.target.value; st.y = null; cat = ''; go(); });
+$('sY').addEventListener('change', e => { if (e.target.value === '') { st.y = null; items = []; go(); return; } st.y = +e.target.value; cat = ''; q = ''; brandsSel.clear(); shown = 40; go(); });
+$('body').addEventListener('click', e => {
+  if (e.target.id === 'reset') { st = {t: st.t, b: null, m: null, y: null}; cat = ''; q = ''; brandsSel.clear(); go(); window.scrollTo(0, 0); return; }
+  const c = e.target.closest('[data-c]'); if (c) { cat = c.dataset.c; brandsSel.clear(); shown = 40; render(); return; }
+  if (e.target.id === 'more') { shown += 40; render(); }
+});
+$('body').addEventListener('input', e => { if (e.target.id === 'q') { q = e.target.value; shown = 40; render(); const el = $('q'); el.focus(); el.setSelectionRange(q.length, q.length); } });
+$('body').addEventListener('change', e => {
+  if (e.target.id === 'so') { sort = e.target.value; render(); }
+  if (e.target.dataset.br) { const b = e.target.dataset.br; e.target.checked ? brandsSel.add(b) : brandsSel.delete(b); shown = 40; render(); }
+});
+$('body').addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.k) (window._op || (window._op = {}))[e.target.dataset.k] = e.target.open; }, true);
+$('qs').addEventListener('input', showSug);
+$('qs').addEventListener('focus', showSug);
+document.addEventListener('click', e => { if (!e.target.closest('.qs')) $('sug').hidden = true; });
+$('sug').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; const m = allModels[+b.dataset.i]; st = {t: m.t, b: m.bi, m: m.mi, y: null}; cat = ''; q = ''; brandsSel.clear(); $('qs').value = ''; $('sug').hidden = true; go(); });
+$('rec').addEventListener('click', e => {
+  const x = e.target.closest('button[data-rx]'); if (x) { recent.splice(+x.dataset.rx, 1); try { localStorage.setItem('podbor_recent', JSON.stringify(recent)); } catch (er) {} drawRecent(); return; } const b = e.target.closest('button[data-r]'); if (!b) return; const r = recent[+b.dataset.r]; const bi = (idx[r.t] || []).findIndex(x => x[0] === r.b); if (bi < 0) return; const mi = idx[r.t][bi][2].indexOf(r.m); if (mi < 0) return; st = {t: r.t, b: bi, m: mi, y: r.y}; cat = ''; q = ''; brandsSel.clear(); go(); });
+(async () => {
+  try { idx = await getJSON('data/index.json'); } catch (e) { $('body').innerHTML = '<div class="empty">Не вдалося завантажити дані.</div>'; return; }
+  buildAll(); loadRecent(); drawRecent();
+  const h = readHash();
+  if (h.t && idx[h.t]) st = h;
+  go();
+})();
+
+root.addEventListener('click', e => {
+  const a = e.target.closest('.buy a[data-hid]'); if (!a || !a.dataset.hid) return;
+  try {
+    const cart = window.AjaxCart && AjaxCart.getInstance && AjaxCart.getInstance();
+    if (!cart) return;
+    e.preventDefault();
+    cart.appendProduct({id: +a.dataset.hid, type: 'product', quantity: 1});
+    a.textContent = lang === 'ua' ? 'У кошику ✓' : 'В корзине ✓';
+  } catch (err) { /* fall back to the product card */ }
+});
+
+})();
