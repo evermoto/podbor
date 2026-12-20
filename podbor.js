@@ -125,12 +125,16 @@ const MAKE_RE = new RegExp('^(?:' + MAKES.map(m => m.replace(/[.*+?^${}()|[\]\\/
 const CYR = /[А-Яа-яІіЇїЄєҐґ]/;
 const FILL = new Set(['всі', 'усі', 'все', 'моделі', 'модели', 'моделей', 'та', 'і', 'и', 'або', 'или', 'з', 'с', 'до', 'від', 'от', 'по', 'р.', 'рр.', 'року', 'года', 'роки', 'годы']);
 const LINK = new Set(['для', 'до', 'на', 'під', 'моделі', 'моделей', 'мотоцикла', 'мотоциклів', 'мото', 'техніки', 'для:', 'к', 'модели', 'мотоциклов']);
-function shortName0(n, brand) {
+function shortName0(n, brand, art) {
   if (!n || !brand) return n;
   const low = n.toLowerCase(), b = brand.toLowerCase();
   let at = -1, i = low.indexOf(b);
   while (i >= 0) { const pre = i ? low[i - 1] : ' ', post = low[i + b.length] || ' ';
     if (!/[a-z0-9]/.test(pre) && !/[a-z0-9]/.test(post)) at = i; i = low.indexOf(b, i + 1); }
+  if (at < 0 && art) {                      // brand misspelt in the name («Tourrmax»): take the word right before the article
+    const j = low.lastIndexOf(String(art).toLowerCase());
+    if (j > 0) { const m = n.slice(0, j).match(/([A-Za-z][\w.&'-]*\s+)$/); if (m) at = j - m[1].length; }
+  }
   if (at <= 0) return n;
   const head = n.slice(0, at);
   let tail = n.slice(at).trim();
@@ -206,8 +210,8 @@ function aluName(n, brand) {
   const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jta') : -1;
   return i > 0 ? n.slice(0, i).trimEnd() + ' ' + w + ' ' + n.slice(i) : n.replace(/(\bJT\s+)?\bJTA/i, w + ' $&');
 }
-function shortName(n, brand, model) {
-  const s = shortName0(n, brand);
+function shortName(n, brand, model, art) {
+  const s = shortName0(n, brand, art);
   if (s === n) return n;
   const all = [...n.matchAll(POS_RE)];
   if (all.length < 2) return s;             // single position word stays in the name as written
@@ -243,7 +247,7 @@ function render() {
   const tools = `<div class="tools"><input id="q" type="search" placeholder="${t.search}" value="${esc(q)}"><select id="so"><option value="av" ${sort === 'av' ? 'selected' : ''}>${t.sAv}</option><option value="up" ${sort === 'up' ? 'selected' : ''}>${t.sUp}</option><option value="dn" ${sort === 'dn' ? 'selected' : ''}>${t.sDn}</option></select></div>`;
   const row = i => {
     const p = i.p, r = rank(p[3]);
-    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(lang === 'ua' ? p[0] : p[1])}">${esc(aluName(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m]), p[5]))}</a>
+    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(lang === 'ua' ? p[0] : p[1])}">${esc(aluName(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m], p[8]), p[5]))}</a>
       <div class="buy"><span class="pr">${p[2] ? p[2].toLocaleString('uk-UA') + ' ₴' : (lang === 'ua' ? 'Ціну уточнюйте' : 'Цену уточняйте')}</span><a href="${esc(url(p[4]))}" data-hid="${p[9] || ''}">${t.buy}</a></div>
       <div class="meta">${i.mk ? `<span class="mk${i.mk === '0' ? ' s' : ''}">${esc(mkText(i.mk))}</span>` : ''}<span class="av ${r < 2 ? 'ok' : 'w'}">${esc(p[3])}</span>${i.p[8] ? `<span>${t.code} ${esc(i.p[8])}</span>` : ''}</div></div>`;
   };
