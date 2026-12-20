@@ -175,8 +175,16 @@ function posFor(n, model) {
   let pos = null; for (const p of all) if (p.index < mm.index) pos = p[0];
   return pos;
 }
+// JT JTR… — задня сталева зірка
+function steelName(n, brand) {
+  if (!/\bJTR\d/i.test(n) || /стал|алюмін|алюмин/i.test(n)) return n;
+  const w = lang === 'ua' ? 'сталева' : 'стальная';
+  const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jtr') : -1;
+  return i > 0 ? n.slice(0, i).trimEnd() + ' ' + w + ' ' + n.slice(i) : n;
+}
 // JT …SC — самоочисна зірка (Self-Cleaning)
 function scName(n, brand) {
+  n = steelName(n, brand);
   if (!/\bJT[A-Z]*\d[\w.]*SC\b/i.test(n) || /самоочи/i.test(n)) return n;
   const w = lang === 'ua' ? 'самоочисна' : 'самоочищающаяся';
   const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jt') : -1;
