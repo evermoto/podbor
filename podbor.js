@@ -160,7 +160,16 @@ function shortName0(n, brand, art) {
     }
     out.push(tok); k += tok.length;
   }
-  if (!removed && !tailCut) return n;
+  if (!removed && !tailCut) {
+    // no make written («… YZ 250/450F 2009-2024; WR 250/450F …, Polisport …»): leading words + only a model/year list before the brand
+    const mt = head.match(/^((?:[^\sA-Za-z0-9(]+\s+)+)(.*)$/);
+    if (!mt) return n;
+    const rest = mt[2];
+    const cyr = (rest.match(/[А-Яа-яІіЇїЄєҐґЁё]{2,}[.,;)]*/g) || []).filter(w => !FILL.has(w.toLowerCase().replace(/[.,;)]+$/, '')));
+    if (cyr.length || !/[A-Za-z]/.test(rest) || !/\d/.test(rest)) return n;
+    const dim = (rest.match(/\d+(?:[.,]\d+)?(?:\s*[xх×]\s*\d+(?:[.,]\d+)?)+\s*мм/i) || [''])[0];
+    return (mt[1].trim().replace(/[,;:]+$/, '') + (dim ? ' ' + dim : '') + ' ' + tail).replace(/\s{2,}/g, ' ');
+  }
   let s = out.join('').replace(/\s*[,;]\s*(?=[,;]|$)/g, '').replace(/\(\s*\)/g, '').replace(/\s+,/g, ',').replace(/[,;\s]+$/, '').replace(/\s{2,}/g, ' ').trim();
   while ((s.match(/\(/g) || []).length > (s.match(/\)/g) || []).length) s = s.slice(0, s.lastIndexOf('(')).replace(/[,;\s]+$/, '');
   if (!s) return n;
