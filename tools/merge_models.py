@@ -62,3 +62,24 @@ for t, brands in idx.items():
         json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
 json.dump(idx, open(f'{D}/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('renamed wheel labels:', n)
+# «CRF 150 RB» + «CRF 150 RB 19/16 колеса» (the only wheel variant) → one model
+m2 = 0
+for t, brands in idx.items():
+    for b in brands:
+        labs = b[2]; f = f'{D}/{b[1]}'; d = None
+        for base in list(labs):
+            if 'колес' in base: continue
+            vs = [l for l in labs if l.startswith(base + ' ') and re.fullmatch(r'\d+/\d+\s*колеса', l[len(base) + 1:])]
+            others = [l for l in labs if l.startswith(base + ' ') and 'колес' in l and l not in vs]
+            if len(vs) != 1 or others: continue
+            if d is None: d = json.load(open(f))
+            md = d[t]; v = vs[0]
+            if base not in md or v not in md: continue
+            ys = sorted(set(md[base]['y']) | set(md[v]['y'])); seen = set(); rows = []
+            for r in md[base]['r'] + md[v]['r']:
+                if tuple(r) not in seen: seen.add(tuple(r)); rows.append(r)
+            md[v] = {'y': ys, 'g': [[y, y] for y in ys], 'r': rows}; del md[base]
+            labs.remove(base); m2 += 1
+        if d is not None: json.dump(d, open(f, 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump(idx, open(f'{D}/index.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+print('merged base+wheel variant:', m2)
