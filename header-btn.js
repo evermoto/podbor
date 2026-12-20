@@ -41,3 +41,19 @@
   }
   if (!add()) document.addEventListener('DOMContentLoaded', add);
 })();
+
+/* аналітика: копіювання тексту (артикул / назва) — ознака, що пішли порівнювати ціну */
+(function () {
+  if (window.__epCopy) return; window.__epCopy = 1;
+  document.addEventListener('copy', function () {
+    try {
+      var sel = String(window.getSelection() || '').trim().replace(/\s+/g, ' ');
+      if (!sel || sel.length > 200) return;
+      var h1 = document.querySelector('h1'), prod = h1 ? h1.textContent.trim().replace(/\s+/g, ' ') : '';
+      var price = document.querySelector('.product-price__item, .product-price, [itemprop=price]');
+      var data = {text: sel.slice(0, 100), page: location.pathname.slice(0, 100), product: prod.slice(0, 100), price: price ? price.textContent.trim().replace(/\s+/g, ' ').slice(0, 30) : ''};
+      if (window.clarity) { window.clarity('event', 'copy_text'); for (var k in data) window.clarity('set', 'copy_' + k, data[k]); }
+      if (window.gtag) window.gtag('event', 'copy_text', data);
+    } catch (e) {}
+  });
+})();
