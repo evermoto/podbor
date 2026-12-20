@@ -170,6 +170,13 @@ function posFor(n, model) {
   let pos = null; for (const p of all) if (p.index < mm.index) pos = p[0];
   return pos;
 }
+// JT JTA… — алюмінієва зірка
+function aluName(n, brand) {
+  if (!/\bJTA\d/i.test(n) || /алюмін|алюмин/i.test(n)) return n;
+  const w = lang === 'ua' ? 'алюмінієва' : 'алюминиевая';
+  const i = brand ? n.toLowerCase().lastIndexOf(brand.toLowerCase() + ' jta') : -1;
+  return i > 0 ? n.slice(0, i).trimEnd() + ' ' + w + ' ' + n.slice(i) : n.replace(/(\bJT\s+)?\bJTA/i, w + ' $&');
+}
 function shortName(n, brand, model) {
   const s = shortName0(n, brand);
   if (s === n) return n;
@@ -207,7 +214,7 @@ function render() {
   const tools = `<div class="tools"><input id="q" type="search" placeholder="${t.search}" value="${esc(q)}"><select id="so"><option value="av" ${sort === 'av' ? 'selected' : ''}>${t.sAv}</option><option value="up" ${sort === 'up' ? 'selected' : ''}>${t.sUp}</option><option value="dn" ${sort === 'dn' ? 'selected' : ''}>${t.sDn}</option></select></div>`;
   const row = i => {
     const p = i.p, r = rank(p[3]);
-    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(lang === 'ua' ? p[0] : p[1])}">${esc(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m]))}</a>
+    return `<div class="it"><span class="ph">${p[7] ? `<img src="https://evermoto.com.ua${esc(p[7])}" alt="" loading="lazy" width="104" height="104" onerror="this.remove()">` : ''}</span><a class="nm" href="${esc(url(p[4]))}"  title="${esc(lang === 'ua' ? p[0] : p[1])}">${esc(aluName(shortName(lang === 'ua' ? p[0] : p[1], p[5], models()[st.m]), p[5]))}</a>
       <div class="buy"><span class="pr">${p[2] ? p[2].toLocaleString('uk-UA') + ' ₴' : (lang === 'ua' ? 'Ціну уточнюйте' : 'Цену уточняйте')}</span><a href="${esc(url(p[4]))}" data-hid="${p[9] || ''}">${t.buy}</a></div>
       <div class="meta">${i.mk ? `<span class="mk${i.mk === '0' ? ' s' : ''}">${esc(mkText(i.mk))}</span>` : ''}<span class="av ${r < 2 ? 'ok' : 'w'}">${esc(p[3])}</span>${i.p[8] ? `<span>${t.code} ${esc(i.p[8])}</span>` : ''}</div></div>`;
   };
