@@ -648,6 +648,15 @@ $('rec').addEventListener('click', e => {
   buildAll(); loadRecent(); drawRecent();
   const h = readHash();
   if (h.t && idx[h.t]) st = h;
+  const q = new URLSearchParams(location.search), qb = q.get('brand'), qm = q.get('model');
+  if (qb) {
+    const t = idx[q.get('t') || 'moto'] ? (q.get('t') || 'moto') : Object.keys(idx)[0], bi = idx[t].findIndex(e => e[0].toLowerCase() === qb.toLowerCase());
+    if (bi >= 0) {
+      const mi = qm ? idx[t][bi][2].findIndex(m => m.toLowerCase() === qm.toLowerCase()) : -1;
+      st = {t, b: bi, m: mi >= 0 ? mi : null, y: mi >= 0 && q.get('y') ? +q.get('y') : null};
+      history.replaceState(null, '', location.pathname);
+    }
+  }
   go();
 })();
 
