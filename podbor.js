@@ -418,13 +418,9 @@ function shortName(n, brand, model, art) {
 }
 // колодки/диски: позиція (перед/зад) береться з каталогу для цієї моделі, а не з назви товару
 function posFix(n, mk) {
-  if (!mk) return n;
-  const m = mk.split('|')[0];
-  if (!/^(D?P[2LR]*Z?|D?Z)$/.test(m)) return n;
-  const both = /^D?P.*Z$/.test(m), front = /^D?P/.test(m) && !both, rear = /^D?Z$/.test(m);
-  const ua = /[іїєґ]/i.test(n);
-  const w = both ? (ua ? 'передні/задні' : 'передние/задние') : front ? (ua ? 'передні' : 'передние') : (ua ? 'задні' : 'задние');
-  return n.replace(/(передні\s*\/\s*задні|передние\s*\/\s*задние|передні|задні|передние|задние)(?=[\s,])/i, w);
+  // колодки и тормозные диски: позицию (перед/зад) показывает отметка связи по каталогу, из названия её убираем
+  if (!/колодк|диск/i.test(n) || !/гальм|тормоз/i.test(n)) return n;
+  return n.replace(/\s+(передні\s*(?:\/|та|і|и)\s*задні|передние\s*(?:\/|и)\s*задние|передній\s*(?:\/|та|і)\s*задній|передний\s*(?:\/|и)\s*задний|передні|задні|передние|задние|передній|задній|передний|задний)(?=[\s,]|$)/i, '').replace(/\s{2,}/g, ' ');
 }
 const posLabel = p => { const t = p.replace(/\s*\/\s*/, ' / ').replace(/\s+/g, ' ').toLowerCase(); return t[0].toUpperCase() + t.slice(1); };
 function url(u) { return lang === 'ru' ? u.replace('evermoto.com.ua/', 'evermoto.com.ua/ru/') : u; }
