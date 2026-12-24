@@ -552,13 +552,15 @@ function prep(src, sx, sy, sw, sh) {   // обрезка, увеличение, 
   x.putImageData(d, 0, 0); return c;
 }
 const DG = {O: '0', Q: '0', D: '0', I: '1', L: '1', Z: '2', S: '5', G: '6', B: '8', T: '7', A: '4'};
+const CFG = ['0OQD', '1IL', '2Z', '5S', '6G', '8B', '7T', '4A', 'UV', 'MN', 'CG'];
+const CF = (a, b) => CFG.some(g => g.includes(a) && g.includes(b));
 function fuzzyVin(v) {   // исправление ошибок распознавания: код модели (1–8) по ближайшему известному, серийный номер — цифры
   if (v.length !== 17 || !vinData || !vinData.v8) return '';
   let tail = v.slice(11).replace(/[OQDILZSGBTA]/g, ch => DG[ch]);
   let best = null;
   for (const k in vinData.v8) {
     if (k.slice(0, 3) !== v.slice(0, 3)) continue;
-    let d = 0; for (let i = 3; i < 8 && d < 2; i++) if (k[i] !== v[i]) d++;
+    let d = 0; for (let i = 3; i < 8 && d < 2; i++) if (k[i] !== v[i]) d += CF(k[i], v[i]) ? 1 : 2;   // исправляем только похожие символы (0/O/D, 1/I/L, 8/B, 5/S…)
     if (d <= 1 && (!best || d < best[1])) best = [k, d];
   }
   const c = (best ? best[0] : v.slice(0, 8)) + v.slice(8, 11) + tail;
