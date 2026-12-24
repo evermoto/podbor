@@ -318,7 +318,7 @@ function shortName0(n, brand, art) {
   const low = n.toLowerCase(), b = brand.toLowerCase();
   let at = -1, i = low.indexOf(b);
   while (i >= 0) { const pre = i ? low[i - 1] : ' ', post = low[i + b.length] || ' ';
-    if (!/[a-z0-9]/.test(pre) && !/[a-z0-9]/.test(post)) at = i; i = low.indexOf(b, i + 1); }
+    if (!/[a-z0-9\-.\/]/.test(pre) && !/[a-z0-9\-]/.test(post)) at = i; i = low.indexOf(b, i + 1); }   // «BTZ10S-BS»: бренд внутри кода не считается
   if (at < 0 && art) {                      // brand misspelt in the name («Tourrmax»): take the word right before the article
     const j = low.lastIndexOf(String(art).toLowerCase());
     if (j > 0) { const m = n.slice(0, j).match(/([A-Za-z][\w.&'-]*\s+)$/); if (m && MAKE_RE.test(m[1])===false) at = j - m[1].length; else if (/[,;]\s*$/.test(n.slice(0, j))) at = j; }
