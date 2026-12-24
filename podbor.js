@@ -342,7 +342,10 @@ function shortName0(n, brand, art) {
     const tok = rest.match(/^\S+/)[0];
     if (skip) {
       const next = rest.slice(tok.length).match(/^\s*(\S+)/);
-      const isUnit = next && /^(мм|см|шт|ланок|зуб|зубів|т|л)[,.;)]*$/i.test(next[1]);
+      const isUnit = next && /^(мм|см|шт|ланок|зуб|зубів|т|л)(?![а-яіїєґ])/i.test(next[1]);
+      // piston / size groups in brackets — «(STD+0,01 мм=54,95 мм)», «(54,50 мм=+0,50)», «(13.0:1)» — always stay in the name
+      if (tok[0] === '(') { const e = rest.indexOf(')'), g = e > 0 ? rest.slice(0, e + 1) : rest; if (/\d\s*(мм|mm)(?![a-zа-яіїєґ0-9])|\d:1|STD/i.test(g)) skip = false; }
+      if (!skip) { out.push(tok); k += tok.length; continue; }
       if ((!CYR.test(tok) || FILL.has(tok.toLowerCase().replace(/[,;]$/, '')) || VEHW.has(tok.toLowerCase().replace(/[().,;:]/g, ''))) && !(isUnit && /\d/.test(tok))) { k += tok.length; continue; }
       skip = false;
     }
