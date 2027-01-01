@@ -61,7 +61,7 @@
 /* вкладка «Підходить на моделі» для товарів, де її немає в картці Хорошопа (дані ті самі, що й у штатній вкладці) */
 (function () {
   if (window.__epFit) return; window.__epFit = 1;
-  var ID = 'ep-fit-0', ru = location.pathname.indexOf('/ru/') === 0;
+  var ID = 'ep-fit-0', ru = location.pathname.indexOf('/ru/') === 0, NAME = ru ? 'Подходит на модели' : 'Підходить на моделі';
   var CH = '<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 14 8" width="14" height="8" class="chevron-down"><path d="m13 1l-6 6-6-6" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var yr = function (s) { return parseInt(s.slice(-5), 10) || 0; };
   function acc(n, name, body) {
@@ -77,11 +77,24 @@
     }).join(' ');
   }
   function build(list) {
+    if (document.querySelector('.accordion-wrapper')) return;
     var box = document.querySelector('.product__group--tabs'), nav = box && box.querySelector('.product-heading__nav');
-    if (!nav || document.querySelector('.accordion-wrapper')) return;
+    function toggle(e) {
+      var h = e.target.closest('.accordion-header'); if (!h) return;
+      h.classList.toggle('open'); e.stopPropagation();
+    }
+    if (!nav) {              // mobile: окремий блок після характеристик
+      var ch = document.querySelector('.product__bottom .product__block--characteristics'), bot = document.querySelector('.product__bottom');
+      if (!bot) return;
+      var m = document.createElement('div'); m.className = 'product__block product__block--raw_2 j-product-block';
+      m.innerHTML = '<div class="heading heading--l j-product-block-title">' + NAME + '</div><div><div class="text"><div class="accordion-wrapper">' + html(list) + '</div></div></div>';
+      m.addEventListener('click', toggle);
+      bot.insertBefore(m, ch ? ch.nextSibling : bot.firstChild);
+      return;
+    }
     var tabs = [].slice.call(nav.querySelectorAll('.product-heading__tab')), t = document.createElement('a'), c = document.createElement('div');
     t.className = 'product-heading__tab'; t.href = '#' + ID;
-    t.innerHTML = '<div class="product-heading__title">' + (ru ? 'Подходит на модели' : 'Підходить на моделі') + '</div>';
+    t.innerHTML = '<div class="product-heading__title">' + NAME + '</div>';
     c.className = 'j-product-block__tab'; c.setAttribute('data-content-id', ID); c.style.display = 'none';
     c.innerHTML = '<div class="product__section"><div class="text"><div class="accordion-wrapper">' + html(list) + '</div></div></div>';
     var last = tabs[tabs.length - 1], blocks = box.querySelectorAll('.j-product-block__tab');
@@ -94,14 +107,11 @@
     }
     t.addEventListener('click', function (e) { e.preventDefault(); show(t); });
     tabs.forEach(function (a) { a.addEventListener('click', function () { setTimeout(function () { show(a); }, 0); }); });
-    c.addEventListener('click', function (e) {
-      var h = e.target.closest('.accordion-header'); if (!h) return;
-      h.classList.toggle('open'); e.stopPropagation();
-    });
+    c.addEventListener('click', toggle);
   }
   function start() {
     var sku = document.querySelector('meta[itemprop="sku"]');
-    if (!sku || !sku.content || document.querySelector('.accordion-wrapper') || !document.querySelector('.product__group--tabs')) return;
+    if (!sku || !sku.content || document.querySelector('.accordion-wrapper') || !document.querySelector('.product__group--tabs,.product__bottom')) return;
     fetch('https://rozetka-photo.ktmparts.com.ua/site/index.php?productId=' + encodeURIComponent(sku.content)).then(function (r) { return r.json(); }).then(function (d) {
       var l = d && d.product && d.product.pdxoditNaModel; if (l && l.length) build(l);
     }).catch(function () {});
