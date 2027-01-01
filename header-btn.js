@@ -112,6 +112,9 @@
   function start() {
     var sku = document.querySelector('meta[itemprop="sku"]');
     if (!sku || !sku.content || document.querySelector('.accordion-wrapper') || !document.querySelector('.product__group--tabs,.product__bottom')) return;
+    // універсальні товари (гарнітури, інструменти, хімія) не прив'язані до мото – вкладку не додаємо
+    var bc = document.querySelector('.breadcrumbs');
+    if (bc && /гарн[іи]тур|[ІИ]нструмент|Оливи|Масла/i.test(bc.textContent)) return;
     fetch('https://rozetka-photo.ktmparts.com.ua/site/index.php?productId=' + encodeURIComponent(sku.content)).then(function (r) { return r.json(); }).then(function (d) {
       var l = d && d.product && d.product.pdxoditNaModel; if (l && l.length) build(l);
     }).catch(function () {});
