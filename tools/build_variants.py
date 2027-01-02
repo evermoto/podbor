@@ -48,8 +48,9 @@ for par, g in s.groupby(P, sort=False):
         sz = str(r[SZ]).upper().replace('2XL', 'XXL').strip() if SZ and pd.notna(r[SZ]) else ''
         if not sz and len(slugs) > 1:  # size only in the link: …-trailer-chorna-xxl/ → XXL
             sz = sl[len(pre):].upper()
-        if not sz:  # single row: size from the name tail «…, XS (10-12 років)»
-            m2 = re.search(r',\s*([^,]+)$', str(r[NU])); sz = m2.group(1).upper() if m2 and re.match(r'\d*X*[SML]\b|\d?XL\b|\d{2}\b', m2.group(1).upper()) else ''
+        if not sz:  # single row: size from the end of the link «…-synii-xl/»
+            m2 = re.search(r'-(\d*x*[sml]|\d?xl|\d{2}(?:-\d{2})?|[a-z0-9]+-\d+-\d+-rokiv|\d{1,2}-[a-z0-9]+)$', sl)
+            sz = m2.group(1).upper() if m2 else ''
         m3 = re.match(r'(\d*X*[SML]|\d?XL|\d+(?:[-/]\d+)?)(?=[- (]|$)', sz)
         if m3: sz = m3.group(1).replace('-', '/')
         sizes[sz or '-'] = [path(r[L]), avail(r[AV])]
