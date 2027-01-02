@@ -1,0 +1,33 @@
+/* EVERMOTO: вибір кольору на картці товару (приклад: Exklusiv Goliath) */
+(function () {
+  var G = [{"ua": "Berserck матовий чорний/сірий", "ru": "Berserck матовый черный/серый", "img": "/content/images/13/36538936903422_+6e9a84cab8.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-l/", 0], "M": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-m/", 0], "S": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-xl/", 0], "XS": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-xs/", 0], "XXL": ["/motosholom-exklusiv-goliath-berserck-matovyi-chornyi-siryi-xxl/", 0]}}, {"ua": "матовий хакі/помаранчевий", "ru": "матовый хаки/оранжевый", "img": "/content/images/14/77124994481600_+fb694f5b2a.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-m/", 0], "S": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-xl/", 0], "XS": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-xs/", 0], "XXL": ["/motosholom-exklusiv-goliath-matovyi-khaki-pomaranchevyi-xxl/", 0]}}, {"ua": "матовий чорний/червоний", "ru": "матовый черный/красный", "img": "/content/images/26/40022363410849_+2ee6ea36d0.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-matovyi-chornyi-chervonyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-matovyi-chornyi-chervonyi-m/", 0], "S": ["/motosholom-exklusiv-goliath-matovyi-chornyi-chervonyi-s/", 0], "XS": ["/motosholom-exklusiv-goliath-matovyi-chornyi-chervonyi-xs/", 0], "XXL": ["/motosholom-exklusiv-goliath-matovyi-chornyi-chervonyi-xxl/", 0]}}, {"ua": "сірий", "ru": "серый", "img": "/content/images/36/36915440461057_+4b241133d8.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-siryi-l/", 0], "M": ["/motosholom-exklusiv-goliath-siryi-m/", 0], "S": ["/motosholom-exklusiv-goliath-siryi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-siryi-xl/", 0], "XXL": ["/motosholom-exklusiv-goliath-siryi-xxl/", 0]}}, {"ua": "Mythology матовий чорний/золотий", "ru": "Mythology матовый черный/золотой", "img": "/content/images/47/82085748719781_+a378011211.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-mythology-matovyi-chornyi-zolotyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-mythology-matovyi-chornyi-zolotyi-m/", 0], "XL": ["/motosholom-exklusiv-goliath-mythology-matovyi-chornyi-zolotyi-xl/", 0], "XXL": ["/motosholom-exklusiv-goliath-mythology-matovyi-chornyi-zolotyi-xxl/", 0]}}, {"ua": "чорний", "ru": "черный", "img": "/content/images/32/90803948375349_+ea2cef4168.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-chornyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-chornyi-m/", 0], "S": ["/motosholom-exklusiv-goliath-chornyi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-chornyi-xl/", 0], "XXL": ["/motosholom-exklusiv-goliath-chornyi-xxl/", 0]}}, {"ua": "матовий чорний", "ru": "матовый черный", "img": "/content/images/20/96898777228592_+a858ab2a79.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-matovyi-chornyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-matovyi-chornyi-m/", 0], "S": ["/motosholom-exklusiv-goliath-matovyi-chornyi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-matovyi-chornyi-xl/", 0], "XS": ["/motosholom-exklusiv-goliath-matovyi-chornyi-xs/", 0], "XXL": ["/motosholom-exklusiv-goliath-matovyi-chornyi-xxl/", 0]}}, {"ua": "Raptor матовий чорний/червоний", "ru": "Raptor матовый черный/красный", "img": "/content/images/3/94278742946205_+31916aa659.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-l/", 0], "M": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-m/", 0], "S": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-xl/", 0], "XS": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-xs/", 0], "XXL": ["/motosholom-exklusiv-goliath-raptor-matovyi-chornyi-chervonyi-xxl/", 0]}}, {"ua": "матовий сірий", "ru": "матовый серый", "img": "/content/images/9/45714807368075_+20de65e363.jpg", "sizes": {"L": ["/motosholom-exklusiv-goliath-matovyi-siryi-l/", 0], "M": ["/motosholom-exklusiv-goliath-matovyi-siryi-m/", 0], "S": ["/motosholom-exklusiv-goliath-matovyi-siryi-s/", 0], "XL": ["/motosholom-exklusiv-goliath-matovyi-siryi-xl/", 0], "XXL": ["/motosholom-exklusiv-goliath-matovyi-siryi-xxl/", 0]}}];
+  var ru = location.pathname.indexOf('/ru/') === 0;
+  var path = location.pathname.replace(/^\/ru/, '');
+  var cur = null, curSize = null;
+  G.forEach(function (c) { for (var s in c.sizes) if (c.sizes[s][0] === path) { cur = c; curSize = s; } });
+  if (!cur) return;
+  function run() {
+    if (document.querySelector('.ep-colors')) return true;
+    var lab = [].slice.call(document.querySelectorAll('div,span,p,label,h3,h4')).filter(function (e) {
+      return e.children.length === 0 && /^\s*(Розмір|Размер)\s*:?\s*$/.test(e.textContent);
+    })[0];
+    if (!lab) return false;
+    var block = lab; for (var i = 0; i < 4 && block.parentElement; i++) { if (block.parentElement.querySelectorAll('a,button,label').length > 2) { block = block.parentElement; break; } block = block.parentElement; }
+    var st = document.createElement('style');
+    st.textContent = '.ep-colors{margin:0 0 16px}.ep-colors .t{font-size:15px;margin-bottom:8px}.ep-colors .t b{font-weight:500}' +
+      '.ep-colors .l{display:flex;flex-wrap:wrap;gap:8px}.ep-colors a{display:block;width:64px;height:64px;border:2px solid #e5e5e5;border-radius:6px;background:#fff center/contain no-repeat;position:relative}' +
+      '.ep-colors a:hover{border-color:#999}.ep-colors a.on{border-color:#000}.ep-colors a.na{opacity:.45}';
+    document.head.appendChild(st);
+    var w = document.createElement('div'); w.className = 'ep-colors';
+    var name = function (c) { return ru ? c.ru : c.ua; };
+    w.innerHTML = '<div class="t">' + (ru ? 'Цвет' : 'Колір') + ': <b>' + name(cur) + '</b></div><div class="l">' + G.map(function (c) {
+      var s = c.sizes[curSize] ? curSize : Object.keys(c.sizes)[0];
+      var href = (ru ? '/ru' : '') + c.sizes[s][0];
+      var na = !c.sizes[curSize];
+      return '<a href="' + href + '" title="' + name(c) + (na ? (ru ? ' — нет размера ' : ' — немає розміру ') + curSize : '') + '" class="' + (c === cur ? 'on' : '') + (na ? ' na' : '') + '" style="background-image:url(' + c.img + ')"></a>';
+    }).join('') + '</div>';
+    block.parentNode.insertBefore(w, block);
+    return true;
+  }
+  if (!run()) document.addEventListener('DOMContentLoaded', run);
+})();

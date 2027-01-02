@@ -118,3 +118,11 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* приклад вибору кольору на картці: тільки шоломи Exklusiv Goliath */
+(function () {
+  if (!/\/motosholom-exklusiv-goliath/.test(location.pathname)) return;
+  var s = document.createElement('script');
+  s.src = 'https://evermoto.github.io/podbor/goliath-colors.js?v=1'; s.defer = true;
+  document.head.appendChild(s);
+})();
