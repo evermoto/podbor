@@ -17,9 +17,12 @@
     if (lab) {
       block = lab; for (var i = 0; i < 4 && block.parentElement; i++) { if (block.parentElement.querySelectorAll('a,button,label').length > 2) { block = block.parentElement; break; } block = block.parentElement; }
     } else {
-      var buy = all.filter(function (e) { return /^\s*(Купити|Купить|В кошик|В корзину)\s*$/.test(e.textContent) && e.closest('button,a,.btn'); })[0];
+      var buy = document.querySelector('[class*="j-buy-button"]') || all.filter(function (e) { return /^\s*(Купити|Купить|В кошик\w*|В корзин\w*|Замовити швидко|Заказать быстро)\s*$/.test(e.textContent) && e.closest('button,a,.btn'); })[0];
       if (!buy) return false;
-      block = buy.closest('button,a,.btn'); for (var j = 0; j < 2 && block.parentElement; j++) block = block.parentElement;
+      block = buy.closest('button,a,.btn') || buy;
+      // climb to the row that holds both the buy and the quick-order buttons
+      for (var j = 0; j < 4 && block.parentElement && block.parentElement.querySelectorAll('.btn').length < 2; j++) block = block.parentElement;
+      if (block.parentElement) block = block.parentElement;
     }
     var st = document.createElement('style');
     st.textContent = '.ep-var{margin:0 0 16px}.ep-var .t{font-size:15px;margin-bottom:8px}.ep-var .t b{font-weight:500}' +
