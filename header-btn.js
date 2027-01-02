@@ -123,6 +123,6 @@
 (function () {
   if (!/\/motosholom-exklusiv-goliath/.test(location.pathname)) return;
   var s = document.createElement('script');
-  s.src = 'https://evermoto.github.io/podbor/goliath-colors.js?v=1'; s.defer = true;
+  s.src = 'https://evermoto.github.io/podbor/goliath-colors.js?v=2'; s.defer = true;
   document.head.appendChild(s);
 })();
