@@ -23,7 +23,7 @@ def split_color(name, rx):
         i -= 1
     return ' '.join(w[:i]).strip(' ,'), ' '.join(w[i:]).strip(' ,')
 def norm(b):
-    b = b.lower().replace('шолому', 'шолома').replace('детские', 'дитячі').replace('mtgenesis', 'mt genesis').replace('темне', '').replace('(aaa)', '')
+    b = b.lower().replace(' із ', ' з ').replace('шолому', 'шолома').replace('детские', 'дитячі').replace('mtgenesis', 'mt genesis').replace('темне', '').replace('(aaa)', '')
     b = re.sub(r'\bv-28[bвсc]\b', 'v-28', b)
     b = re.sub(r'\bv-28 thunder 4 sv', 'v-28 thunder 4 sv', b)
     return re.sub(r'\s+', ' ', b).strip()
@@ -133,7 +133,12 @@ for key, ks in cg.items():
             for sz, v in it['sizes'].items(): seen[key2]['sizes'].setdefault(sz, v)
             seen[key2].setdefault('alias', []).extend(p[0] for p in it['sizes'].values())
             continue
-        seen[key2] = dict(ua=lab, ru=dd(it['cr']), img=it['img'], sizes=dict(it['sizes']))
+        EN = {'black': ('чорний', 'черный'), 'yellow': ('жовтий', 'желтый'), 'orange': ('помаранчевий', 'оранжевый'), 'white': ('білий', 'белый'),
+              'red': ('червоний', 'красный'), 'blue': ('синій', 'синий'), 'green': ('зелений', 'зеленый'), 'grey': ('сірий', 'серый')}
+        lab_ru = dd(it['cr'])
+        lab = re.sub(r'\b(%s)\b' % '|'.join(EN), lambda m: EN[m.group(1).lower()][0], lab, flags=re.I)
+        lab_ru = re.sub(r'\b(%s)\b' % '|'.join(EN), lambda m: EN[m.group(1).lower()][1], lab_ru, flags=re.I)
+        seen[key2] = dict(ua=lab, ru=lab_ru, img=it['img'], sizes=dict(it['sizes']))
         vs.append(seen[key2])
     if len(vs) < 2: continue
     groups.append(dict(kind=label, v=vs))

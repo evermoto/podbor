@@ -51,6 +51,40 @@
     shownFor = location.pathname;
     return true;
   }
+  // catalog: small swatches of the other colours under each product card
+  var IDX = {};
+  G.forEach(function (g, gi) { g.v.forEach(function (v, vi) {
+    for (var s in v.sizes) IDX[v.sizes[s][0]] = [gi, vi, s];
+    (v.alias || []).forEach(function (p) { IDX[p] = IDX[p] || [gi, vi, '-']; });
+  }); });
+  function cards() {
+    var ru2 = location.pathname.indexOf('/ru/') === 0;
+    [].forEach.call(document.querySelectorAll('.catalogCard-title a'), function (a) {
+      var box = a.closest('.catalogCard-title'); if (!box || box.nextElementSibling && box.nextElementSibling.classList.contains('ep-mini')) return;
+      var p = (a.getAttribute('href') || '').replace(/^https?:\/\/[^/]+/, '').replace(/^\/ru/, '').split('?')[0];
+      var hit = IDX[p]; if (!hit) return;
+      var g = G[hit[0]], me = g.v[hit[1]];
+      var d = document.createElement('div'); d.className = 'ep-mini';
+      var max = 7, list = g.v.slice(0, max);
+      if (list.indexOf(me) < 0) list[max - 1] = me;
+      d.innerHTML = list.map(function (v) {
+        var s = v.sizes[hit[2]] ? hit[2] : Object.keys(v.sizes)[0];
+        var nm = ru2 ? v.ru : v.ua;
+        return g.kind === 'vol'
+          ? '<a href="' + (ru2 ? '/ru' : '') + v.sizes[s][0] + '" class="t' + (v === me ? ' on' : '') + '">' + nm + '</a>'
+          : '<a href="' + (ru2 ? '/ru' : '') + v.sizes[s][0] + '" title="' + nm.replace(/"/g, '&quot;') + '"' + (v === me ? ' class="on"' : '') + ' style="background-image:url(' + v.img + ')"></a>';
+      }).join('') + (g.v.length > max ? '<span>+' + (g.v.length - max) + '</span>' : '');
+      box.parentNode.insertBefore(d, box.nextSibling);
+    });
+  }
+  var mst = document.createElement('style');
+  mst.textContent = '.ep-mini{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin:6px 0 4px}' +
+    '.ep-mini a{width:30px;height:30px;border:1px solid #e5e5e5;border-radius:4px;background:#fff center/contain no-repeat}' +
+    '.ep-mini a.on{border-color:#000}.ep-mini a:hover{border-color:#888}' +
+    '.ep-mini a.t{width:auto;height:auto;padding:2px 6px;font-size:12px;color:#000;text-decoration:none}' +
+    '.ep-mini span{font-size:12px;color:#777;align-self:center}';
+  document.head.appendChild(mst);
+  var run0 = run; run = function () { try { cards(); } catch (e) {} return run0(); };
   // Horoshop switches sizes without reloading (new URL + new product block) → draw the block again
   var t = 0;
   new MutationObserver(function () { clearTimeout(t); t = setTimeout(run, 150); })
