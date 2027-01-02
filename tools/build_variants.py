@@ -1,6 +1,6 @@
 """Build colour / volume variant groups for a Horoshop export (B2B or main site).
 usage: python3 build.py export.pkl out.json"""
-import pandas as pd, re, json, sys, collections
+import pandas as pd, re, json, sys, collections, os
 src, out = sys.argv[1], sys.argv[2]
 s = pd.read_pickle(src)
 C = {c: c for c in s.columns}
@@ -13,8 +13,8 @@ L = col('Посилання', 'Ссылка'); F = col('Фото'); SZ = col('Р
 VIS = col('Відображати', 'Отображать')
 if VIS: s = s[s[VIS].astype(str).isin(['Да', 'Так', '1', 'True'])]
 
-COLORS_UA = r'матов\w*|чорн\w*|біл\w*|сір\w*|червон\w*|син\w*|зелен\w*|жовт\w*|помаранчев\w*|хакі|золот\w*|срібн\w*|графітов\w*|коричнев\w*|бежев\w*|рожев\w*|фіолетов\w*|бірюзов\w*|неонов\w*|флуо\w*|бордов\w*|оливков\w*|блакитн\w*|хром\w*|прозор\w*|затемнен\w*|дзеркальн\w*|ірідіум|іридієв\w*|темн\w*|світл\w*|фотохромн\w*|камуфляж\w*|мультиколор|кольоров\w*|титан\w*|бронзов\w*|димчаст\w*|антрацит\w*'
-COLORS_RU = r'матов\w*|черн\w*|бел\w*|сер\w*|cер\w*|красн\w*|син\w*|зелен\w*|желт\w*|оранжев\w*|хаки|золот\w*|серебр\w*|графитов\w*|коричнев\w*|бежев\w*|розов\w*|фиолетов\w*|бирюзов\w*|неонов\w*|флуо\w*|бордов\w*|оливков\w*|голуб\w*|хром\w*|прозрачн\w*|затемнен\w*|зеркальн\w*|иридиум|иридиев\w*|темн\w*|светл\w*|фотохромн\w*|камуфляж\w*|мультиколор|цветн\w*|титан\w*|бронзов\w*|дымчат\w*|антрацит\w*'
+COLORS_UA = r'матов\w*|перламутров\w*|пісочн\w*|cір\w*|красн\w*|серебрист\w*|карбон\w*|black|yellow|orange|white|red|blue|green|grey|чорн\w*|біл\w*|сір\w*|червон\w*|син\w*|зелен\w*|жовт\w*|помаранчев\w*|хакі|золот\w*|срібн\w*|графітов\w*|коричнев\w*|бежев\w*|рожев\w*|фіолетов\w*|бірюзов\w*|неонов\w*|флуо\w*|бордов\w*|оливков\w*|блакитн\w*|хром\w*|прозор\w*|затемнен\w*|дзеркальн\w*|ірідіум|іридієв\w*|ірідієв\w*|затеменен\w*|тонуванн\w*|легк\w*|сріблят\w*|сріблист\w*|clear|темн\w*|світл\w*|фотохромн\w*|камуфляж\w*|мультиколор|кольоров\w*|титан\w*|бронзов\w*|димчаст\w*|антрацит\w*'
+COLORS_RU = r'матов\w*|перламутров\w*|песочн\w*|карбон\w*|black|yellow|orange|white|red|blue|green|grey|черн\w*|бел\w*|сер\w*|cер\w*|красн\w*|син\w*|зелен\w*|желт\w*|оранжев\w*|хаки|золот\w*|серебр\w*|графитов\w*|коричнев\w*|бежев\w*|розов\w*|фиолетов\w*|бирюзов\w*|неонов\w*|флуо\w*|бордов\w*|оливков\w*|голуб\w*|хром\w*|прозрачн\w*|затемнен\w*|зеркальн\w*|иридиум|иридиев\w*|затеменен\w*|тонировк\w*|легк\w*|серебрист\w*|clear|темн\w*|светл\w*|фотохромн\w*|камуфляж\w*|мультиколор|цветн\w*|титан\w*|бронзов\w*|дымчат\w*|антрацит\w*'
 def split_color(name, rx):
     """'Мотошолом X Goliath матовий чорний/сірий' -> ('Мотошолом X Goliath', 'матовий чорний/сірий')"""
     w = name.split(' ')
@@ -22,11 +22,16 @@ def split_color(name, rx):
     while i > 1 and re.fullmatch(r'(?:(?:%s)(?:[/-](?:%s))*|/|і|и|та)[,]?' % (rx, rx), w[i - 1], re.I):
         i -= 1
     return ' '.join(w[:i]).strip(' ,'), ' '.join(w[i:]).strip(' ,')
+def norm(b):
+    b = b.lower().replace('шолому', 'шолома').replace('детские', 'дитячі').replace('mtgenesis', 'mt genesis').replace('темне', '').replace('(aaa)', '')
+    b = re.sub(r'\bv-28[bвсc]\b', 'v-28', b)
+    b = re.sub(r'\bv-28 thunder 4 sv', 'v-28 thunder 4 sv', b)
+    return re.sub(r'\s+', ' ', b).strip()
 def split_vol(name):
     m = re.search(r'\s*\(?(\d+(?:[.,]\d+)?)\s*(л|мл|гр|г|кг|l|ml)\)?\s*$', name, re.I)
     if not m: return None
     return name[:m.start()].strip(), m.group(1) + ' ' + m.group(2)
-def strip_size(n): return re.sub(r',\s*[\w()./ -]{1,14}$', '', n).strip() if re.search(r',\s*(XXS|XS|S|M|L|XL|XXL|\d?XL|\d{2}|[\d.]+\s*\(\d+\))\s*$', n) else n.strip()
+def strip_size(n): return re.sub(r',\s*[\w()./ -]{1,24}$', '', n).strip() if re.search(r',\s*((XXS|XS|S|M|L|XL|XXL|\d?XL)(-(XXS|XS|S|M|L|XL|XXL|\d?XL))?|\d{2}(/\d{2})?|[\d.]+\s*\([A-Z0-9]+\)|(XXS|XS|S|M|L|XL|XXL)\s*\([^)]*\))\s*$', n) else n.strip()
 def path(u): return re.sub(r'^https?://[^/]+', '', str(u))
 def avail(v): return 0 if not str(v).startswith(('Немає', 'Нет')) else 1
 
@@ -36,8 +41,17 @@ for par, g in s.groupby(P, sort=False):
     r0 = g.iloc[0]
     ua, ru = strip_size(str(r0[NU])), strip_size(str(r0[NR]))
     sizes = {}
-    for _, r in g.iterrows():
+    slugs = [path(u).strip('/') for u in g[L]]
+    pre = os.path.commonprefix(slugs) if len(slugs) > 1 else ''
+    pre = pre[:pre.rfind('-') + 1] if '-' in pre else ''
+    for (_, r), sl in zip(g.iterrows(), slugs):
         sz = str(r[SZ]).upper().replace('2XL', 'XXL').strip() if SZ and pd.notna(r[SZ]) else ''
+        if not sz and len(slugs) > 1:  # size only in the link: …-trailer-chorna-xxl/ → XXL
+            sz = sl[len(pre):].upper()
+        if not sz:  # single row: size from the name tail «…, XS (10-12 років)»
+            m2 = re.search(r',\s*([^,]+)$', str(r[NU])); sz = m2.group(1).upper() if m2 and re.match(r'\d*X*[SML]\b|\d?XL\b|\d{2}\b', m2.group(1).upper()) else ''
+        m3 = re.match(r'(\d*X*[SML]|\d?XL|\d+(?:[-/]\d+)?)(?=[- (]|$)', sz)
+        if m3: sz = m3.group(1).replace('-', '/')
         sizes[sz or '-'] = [path(r[L]), avail(r[AV])]
     ph = g[F].dropna() if F else []
     img = path(str(ph.iloc[0]).split(';')[0].split(',')[0].strip()) if len(ph) else ''
@@ -63,18 +77,46 @@ for k, it in items.items():
     if it.get('used'): continue
     base, c = split_color(it['ua'], COLORS_UA); baser, cr = split_color(it['ru'], COLORS_RU)
     if not c: continue
+    LAT = str.maketrans('СсіоаеРрКкМТНВХх', 'CcioaePpKkMTHBXx')
+    base = ' '.join(w.translate(LAT) if re.search(r'[A-Za-z]', w) else w for w in base.split(' '))
+    base = re.sub(r'\b(\w+) \1\b', r'\1', base.replace('детские', 'дитячі'))
     it['base'], it['c'], it['cr'] = base, c, cr
-    cg[base.lower()].append(k)
-bases = set(cg)
-for b in sorted(bases, key=len, reverse=True):
-    # «… Goliath Raptor» → «… Goliath» if that model exists and the extra words are Latin
-    for a in bases:
-        if a != b and b.startswith(a + ' ') and re.fullmatch(r"[a-z0-9 .'&-]+", b[len(a) + 1:]) and cg.get(b):
-            for k in cg[b]:
-                it = items[k]; extra = it['base'][len(a) + 1:]
-                it['c'] = extra + ' ' + it['c']; ru_extra = it['ru'].split(' ')
-                it['cr'] = extra + ' ' + it['cr']
-            cg[a] += cg.pop(b); break
+    cg[norm(base)].append(k)
+CODE = re.compile(r"\s+(?:pure\s*)?(?:[a-cс]\d{1,2}|20\d\d)$", re.I)
+def root(b):
+    while True:
+        r = CODE.sub('', b)
+        if r == b: break
+        b = r
+    return re.sub(r'\s+pure$', '', b)
+roots = {}
+for b in list(cg):
+    r = root(b)
+    if r != b:
+        roots.setdefault(r, []).append(b)
+# merge «Pure A1» / codes into the model root
+for r, bs in roots.items():
+    tgt = cg.setdefault(r, [])
+    for b in bs:
+        for k in cg[b]:
+            it = items[k]; extra = it['base'][len(r):].strip()
+            extra = re.sub(r'(?i)^pure\s*|\s*\b[a-cс]\d{1,2}$|\s*\b20\d\d$', '', extra).strip()
+            extra = re.sub(r'(?i)^pure$', '', extra).strip()
+            if extra:
+                it['c'] = extra + ' ' + it['c']; it['cr'] = extra + ' ' + it['cr']
+        tgt += cg.pop(b)
+# «… Goliath Raptor» → «… Goliath»: the longest existing model that is a prefix, extra words Latin
+for b in sorted(list(cg), key=len, reverse=True):
+    if b not in cg: continue
+    cands = [a for a in cg if a != b and b.startswith(a + ' ') and re.fullmatch(r"[a-z0-9 .'&-]+", b[len(a) + 1:]) and not re.match(r"(sv|r|s|evo|pro|youth|kid|lady|air|\d)\b", b[len(a) + 1:])]
+    if not cands: continue
+    a = max(cands, key=len)
+    for k in cg[b]:
+        it = items[k]; extra = it['base'][len(a):].strip()
+        extra = re.sub(r'\s*\b[A-CС]\d{1,2}$', '', extra).strip()
+        it['c'] = extra + ' ' + it['c']; it['cr'] = extra + ' ' + it['cr']
+    cg[a] += cg.pop(b)
+cg = {k: v for k, v in cg.items() if v}
 for key, ks in cg.items():
     if len(ks) < 2: continue
     def oc(k):
@@ -82,7 +124,18 @@ for key, ks in cg.items():
         return (0 if plain else 1, 0 if c.startswith('матов') else 1, c)
     ks.sort(key=oc)
     label = 'tint' if 'Візор' in items[ks[0]]['ua'] or 'Візори' in items[ks[0]]['sec'] else 'color'
-    groups.append(dict(kind=label, v=[dict(ua=items[k]['c'], ru=items[k]['cr'], img=items[k]['img'], sizes=items[k]['sizes']) for k in ks]))
+    dd = lambda t: re.sub(r'\b(\w+) \1\b', r'\1', t)
+    vs, seen = [], {}
+    for k in ks:
+        it = items[k]; lab = dd(it['c']); key2 = lab.lower()
+        if key2 in seen:  # same colour twice (e.g. «Street S A1» and «Street S Pure A1») → one swatch, sizes merged
+            for sz, v in it['sizes'].items(): seen[key2]['sizes'].setdefault(sz, v)
+            seen[key2].setdefault('alias', []).extend(p[0] for p in it['sizes'].values())
+            continue
+        seen[key2] = dict(ua=lab, ru=dd(it['cr']), img=it['img'], sizes=dict(it['sizes']))
+        vs.append(seen[key2])
+    if len(vs) < 2: continue
+    groups.append(dict(kind=label, v=vs))
 json.dump(groups, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 cnt = collections.Counter(g['kind'] for g in groups)
 print('groups', dict(cnt), 'variants', sum(len(g['v']) for g in groups))

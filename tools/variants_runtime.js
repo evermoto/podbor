@@ -5,7 +5,7 @@
   var path = location.pathname.replace(/^\/ru/, '');
   var grp = null, cur = null, curSize = null;
   for (var gi = 0; gi < G.length && !grp; gi++) G[gi].v.forEach(function (v) {
-    for (var s in v.sizes) if (v.sizes[s][0] === path || v.sizes[s][0] === path.replace(/\/$/, '')) { grp = G[gi]; cur = v; curSize = s; }
+    for (var s in v.sizes) if (v.sizes[s][0] === path || v.sizes[s][0] === path.replace(/\/$/, '') || (v.alias || []).indexOf(path) >= 0 && !cur) { grp = G[gi]; cur = v; curSize = s; }
   });
   if (!grp) return;
   var T = {color: ['Колір', 'Цвет'], tint: ['Візор', 'Визор'], vol: ["Об'єм", 'Объем']}[grp.kind];
